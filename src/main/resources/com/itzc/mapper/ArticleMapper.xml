@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itzc.mapper.ArticleMapper">
+    <!-- 动态查询文章：按state和categoryId过滤，草稿需校验发布者 -->
+    <select id="list" resultType="com.itzc.pojo.Article">
+        SELECT * FROM article
+        <where>
+            <!-- 可选条件：分类ID过滤 -->
+            <if test="categoryId != null">
+                AND category_id = #{categoryId}
+            </if>
+
+            <!-- 核心逻辑：按state参数分支处理 -->
+            <choose>
+                <!-- 场景1：state=已发布 → 只显示已发布内容 -->
+                <when test="state != null and state == '已发布'">
+                    AND state = '已发布'
+                </when>
+                <!-- 场景2：state=草稿 → 只显示本人草稿 -->
+                <when test="state != null and state == '草稿'">
+                    AND state = '草稿'
+                    AND create_user = #{userId}
+                </when>
+                <!-- 场景3：无state参数 → 显示已发布 + 本人草稿 -->
+                <otherwise>
+                    AND (
+                    state = '已发布'
+                    OR (state = '草稿' AND create_user = #{userId})
+                    )
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

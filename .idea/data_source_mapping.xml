@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/src/main/java/com/itzc/mapper/ArticleMapper.java" value="2b141f11-317e-4120-a573-0e421542682f" />
+    <file url="file://$PROJECT_DIR$/src/main/java/com/itzc/mapper/CategoryMapper.java" value="2b141f11-317e-4120-a573-0e421542682f" />
+  </component>
+</project>
